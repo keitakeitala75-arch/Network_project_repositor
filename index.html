@@ -4,163 +4,1407 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Horizon Telecom Network Project - ISP network architecture, Cisco Packet Tracer, IPv4, IPv6, EIGRP and BGP.">
-  <title>Horizon Telecom | Network Engineering Portfolio</title>
+
+  <meta name="description" content="Horizon Telecom - A five-year ISP network infrastructure design featuring Cisco technologies, IPv4, IPv6, EIGRP, BGP, scalable architecture and telecommunications services.">
+
+  <meta name="keywords" content="Horizon Telecom, Network Engineering, ISP Network Design, Cisco, Packet Tracer, EIGRP, BGP, IPv4, IPv6">
+
+  <meta name="author" content="Horizon Telecom Network Project">
+  <meta name="theme-color" content="#080f1e">
+
+  <title>Horizon Telecom | Network Engineering & Infrastructure</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080f1e;
+      --bg2: #0c1629;
+      --surface: #111e33;
+      --surface2: #172740;
+      --blue: #2684ff;
+      --cyan: #36d5f0;
+      --text: #f1f5f9;
+      --muted: #a2b1c6;
+      --border: rgba(148,163,184,.16);
+      --radius: 16px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #1e293b;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
+      overflow-x: hidden;
     }
-    header {
-      background: #10233f;
-      color: white;
-      padding: 65px 8%;
-    }
-    header h1 { font-size: 38px; margin-bottom: 12px; }
-    header p { color: #cbd5e1; max-width: 700px; }
-    nav {
-      background: #17365d;
-      padding: 15px 8%;
-    }
-    nav a {
-      color: white;
+
+    a {
+      color: inherit;
       text-decoration: none;
-      margin-right: 22px;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(var(--max), 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,15,30,.91);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 850;
+      letter-spacing: 1.1px;
+    }
+
+    .logo-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: linear-gradient(135deg,var(--blue),var(--cyan));
+      font-size: 20px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-cta {
+      padding: 10px 17px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white !important;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 105px 0 75px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 25%,rgba(38,132,255,.20),transparent 43%),
+        radial-gradient(ellipse at 10% 85%,rgba(54,213,240,.10),transparent 38%),
+        linear-gradient(180deg,#0c1930 0%,var(--bg) 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom,black,transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border: 1px solid rgba(54,213,240,.3);
+      border-radius: 30px;
+      background: rgba(54,213,240,.07);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 27px 0 20px;
+      font-size: clamp(40px,6.5vw,72px);
+      line-height: 1.09;
+      letter-spacing: -2.8px;
+      font-weight: 850;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg,#47a3ff,#39d8ed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 21px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 750;
+      transition: .25s;
+    }
+
+    .button-primary {
+      background: linear-gradient(110deg,#176ce5,#2684ff);
+      color: white;
+      box-shadow: 0 8px 25px rgba(38,132,255,.19);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(38,132,255,.32);
+    }
+
+    .button-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+    }
+
+    .button-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* METRICS */
+
+    .metrics {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+      margin-top: 65px;
+    }
+
+    .metric {
+      padding: 23px;
+      border: 1px solid var(--border);
+      background: rgba(17,30,51,.82);
+      border-radius: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 27px;
+      line-height: 1.4;
+      font-weight: 850;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 38px;
+    }
+
+    .section-label {
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 10px 0 14px;
+      font-size: clamp(29px,4vw,41px);
+      line-height: 1.25;
+      letter-spacing: -.9px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* OVERVIEW */
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .overview-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
       font-size: 14px;
     }
-    main { max-width: 1100px; margin: auto; padding: 35px 20px; }
-    section {
-      background: white;
-      padding: 28px;
-      margin-bottom: 22px;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px #0000000c;
+
+    .info-panel {
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg,var(--surface),#0e1a2d);
     }
-    h2 { color: #17365d; margin-bottom: 15px; }
-    .grid {
+
+    .info-panel h3 {
+      margin-bottom: 18px;
+      font-size: 17px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border: 0;
+    }
+
+    .info-row span:first-child {
+      color: var(--muted);
+    }
+
+    .info-row span:last-child {
+      color: var(--cyan);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* CARDS */
+
+    .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(54,213,240,.45);
+      background: var(--surface2);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(38,132,255,.12);
+      color: var(--cyan);
+      font-size: 22px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ARCHITECTURE */
+
+    .architecture-section {
+      background: linear-gradient(180deg,var(--bg2),var(--bg));
+    }
+
+    .architecture {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(38,132,255,.11),transparent 60%),
+        var(--surface);
+    }
+
+    .network-node {
+      max-width: 520px;
+      margin: auto;
+      padding: 17px;
+      text-align: center;
+      border: 1px solid rgba(54,213,240,.35);
+      border-radius: 11px;
+      background: linear-gradient(120deg,rgba(38,132,255,.18),rgba(54,213,240,.07));
+    }
+
+    .network-node strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .network-node small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .network-arrow {
+      text-align: center;
+      color: var(--cyan);
+      font-size: 24px;
+      line-height: 1.8;
+    }
+
+    .architecture-branches {
+      max-width: 790px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 17px;
+    }
+
+    .architecture-branch {
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      text-align: center;
+      background: var(--surface2);
+    }
+
+    .architecture-branch strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .architecture-branch small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .architecture-note {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* TECHNOLOGIES */
+
+    .technology-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 17px;
+    }
+
+    .technology {
+      padding: 23px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .technology h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .technology p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      border-radius: 20px;
+      color: #7ddcf3;
+      background: rgba(54,213,240,.08);
+      border: 1px solid rgba(54,213,240,.17);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    /* CAPACITY */
+
+    .capacity-section {
+      background: var(--bg2);
+    }
+
+    .capacity-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .capacity-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 110px;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .capacity-year {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .capacity-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #24334b;
+    }
+
+    .capacity-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg,var(--blue),var(--cyan));
+    }
+
+    .capacity-value {
+      text-align: right;
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 750;
+    }
+
+    .capacity-disclaimer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      border-left: 3px solid var(--cyan);
+      padding-left: 13px;
+    }
+
+    /* SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+
+    .service {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .service-code {
+      min-width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(38,132,255,.14);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .service strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .service small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* DOCUMENTS */
+
+    .documents-section {
+      background: var(--bg2);
+    }
+
+    .documents {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 17px;
+    }
+
+    .document {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      transition: .25s;
+    }
+
+    .document:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .document-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(38,132,255,.15);
+      color: var(--cyan);
+      font-size: 22px;
+    }
+
+    .document h3 {
+      font-size: 14px;
+    }
+
+    .document p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* CONTACT */
+
+    .closing {
+      padding: 75px 30px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(38,132,255,.23),transparent 65%),
+        var(--surface);
+    }
+
+    .closing h2 {
+      max-width: 700px;
+      margin: 12px auto;
+    }
+
+    .closing p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 80px;
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      background: #070d19;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 15px;
     }
-    .item {
-      background: #edf3fa;
-      padding: 18px;
-      border-radius: 8px;
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 12px;
     }
-    .item h3 { color: #17365d; margin-bottom: 7px; }
-    .links a {
-      display: inline-block;
-      margin: 8px 8px 8px 0;
-      padding: 11px 17px;
-      background: #1764aa;
-      color: white;
-      text-decoration: none;
-      border-radius: 6px;
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    footer {
-      background: #10233f;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 25px;
+
+    .footer-links a:hover {
+      color: var(--cyan);
     }
+
+    /* RESPONSIVE */
+
+    @media(max-width:850px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid,
+      .technology-grid,
+      .services-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
     @media(max-width:600px) {
-      header h1 { font-size: 29px; }
-      nav a { display: inline-block; margin: 5px 10px 5px 0; }
+      .navbar {
+        padding: 15px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+      }
+
+      .hero {
+        padding: 75px 0 55px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .metrics,
+      .card-grid,
+      .technology-grid,
+      .services-grid,
+      .documents,
+      .architecture-branches {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .architecture {
+        padding: 17px;
+      }
+
+      .capacity-row {
+        grid-template-columns: 65px 1fr 85px;
+        gap: 8px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after {
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
 <header>
-  <h1>Horizon Telecom Network Project</h1>
-  <p>
-    A five-year ISP network design and infrastructure planning project
-    focused on scalability, routing, reliability and telecommunications.
-  </p>
+  <div class="container">
+    <nav class="navbar">
+
+      <a href="#" class="logo">
+        <span class="logo-icon">H</span>
+        HORIZON <span>TELECOM</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#capacity">Capacity</a>
+        <a href="#services">Services</a>
+        <a href="#documents" class="nav-cta">Documentation ↗</a>
+      </div>
+
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="#overview">Overview</a>
-  <a href="#architecture">Architecture</a>
-  <a href="#technologies">Technologies</a>
-  <a href="#documentation">Documentation</a>
-</nav>
-
 <main>
-  <section id="overview">
-    <h2>Project Overview</h2>
-    <p>
-      Horizon Telecom is a telecommunications network design project
-      that proposes a scalable ISP infrastructure for residential,
-      enterprise and wholesale customers.
-    </p>
-    <p>
-      The design considers a five-year growth plan, hierarchical network
-      architecture, IPv4 and IPv6 addressing, dynamic routing,
-      network services and infrastructure management.
-    </p>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          ISP NETWORK INFRASTRUCTURE & ENGINEERING
+        </div>
+
+        <h1>
+          Engineering the Future of
+          <span class="gradient-text">Telecommunications.</span>
+        </h1>
+
+        <p class="hero-description">
+          A comprehensive five-year Internet Service Provider
+          network design project focused on scalable infrastructure,
+          resilient routing, intelligent addressing and enterprise
+          telecommunications services.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#overview" class="button button-primary">
+            Explore the Project →
+          </a>
+
+          <a href="#documents" class="button button-outline">
+            View Documentation
+          </a>
+        </div>
+
+      </div>
+
+      <div class="metrics">
+
+        <div class="metric">
+          <strong>5 Years</strong>
+          <span>Infrastructure growth roadmap</span>
+        </div>
+
+        <div class="metric">
+          <strong>2.21 Tbps</strong>
+          <span>Projected Year 5 capacity</span>
+        </div>
+
+        <div class="metric">
+          <strong>IPv4 / IPv6</strong>
+          <span>Dual-stack addressing design</span>
+        </div>
+
+        <div class="metric">
+          <strong>EIGRP / BGP</strong>
+          <span>Dynamic routing architecture</span>
+        </div>
+
+      </div>
+
+    </div>
   </section>
 
-  <section id="architecture">
-    <h2>Network Architecture</h2>
-    <div class="grid">
-      <div class="item">
-        <h3>Core Network</h3>
-        <p>Central network infrastructure and routing connectivity.</p>
+  <!-- OVERVIEW -->
+
+  <section id="overview">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">01 / Project Overview</div>
+        <h2>A Scalable ISP Infrastructure Vision</h2>
+        <p class="section-description">
+          Designing a structured telecommunications infrastructure
+          capable of supporting residential, enterprise and
+          wholesale connectivity.
+        </p>
       </div>
-      <div class="item">
-        <h3>Distribution Layer</h3>
-        <p>Routing and aggregation between the core and access networks.</p>
-      </div>
-      <div class="item">
-        <h3>Access Network</h3>
-        <p>Residential and enterprise customer connectivity.</p>
-      </div>
-      <div class="item">
-        <h3>Data Center</h3>
-        <p>Centralized network services and infrastructure resources.</p>
+
+      <div class="overview-grid">
+
+        <div class="overview-copy">
+
+          <p>
+            Horizon Telecom is a simulated Internet Service Provider
+            network design project that demonstrates the planning
+            and architecture of a scalable telecommunications
+            infrastructure.
+          </p>
+
+          <p>
+            The project explores a five-year expansion strategy,
+            hierarchical network architecture, IPv4 and IPv6
+            addressing, internal and external routing, centralized
+            services and network management.
+          </p>
+
+          <p>
+            Its architecture is organized around core, distribution,
+            access and data center layers, supporting the separation
+            of network functions and future infrastructure growth.
+          </p>
+
+          <div class="tags">
+            <span class="tag">ISP DESIGN</span>
+            <span class="tag">NETWORK ENGINEERING</span>
+            <span class="tag">SCALABILITY</span>
+            <span class="tag">CISCO PACKET TRACER</span>
+          </div>
+
+        </div>
+
+        <div class="info-panel">
+
+          <h3>Project Information</h3>
+
+          <div class="info-row">
+            <span>Project</span>
+            <span>Horizon Telecom</span>
+          </div>
+
+          <div class="info-row">
+            <span>Domain</span>
+            <span>Telecommunications</span>
+          </div>
+
+          <div class="info-row">
+            <span>Architecture</span>
+            <span>Hierarchical ISP</span>
+          </div>
+
+          <div class="info-row">
+            <span>IP Design</span>
+            <span>IPv4 / IPv6</span>
+          </div>
+
+          <div class="info-row">
+            <span>Routing</span>
+            <span>EIGRP / eBGP</span>
+          </div>
+
+          <div class="info-row">
+            <span>Simulation</span>
+            <span>Packet Tracer</span>
+          </div>
+
+        </div>
+
       </div>
     </div>
   </section>
+
+  <!-- ARCHITECTURE -->
+
+  <section id="architecture" class="architecture-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">02 / Network Architecture</div>
+        <h2>Built on a Hierarchical Network Design</h2>
+        <p class="section-description">
+          A layered architecture separates backbone connectivity,
+          regional aggregation, customer access and centralized
+          service infrastructure.
+        </p>
+      </div>
+
+      <div class="architecture">
+
+        <div class="network-node">
+          <strong>INTERNET / EXTERNAL NETWORKS</strong>
+          <small>Upstream connectivity and external routing</small>
+        </div>
+
+        <div class="network-arrow">↓</div>
+
+        <div class="network-node">
+          <strong>CORE NETWORK</strong>
+          <small>Backbone connectivity and high-level routing</small>
+        </div>
+
+        <div class="network-arrow">↓</div>
+
+        <div class="architecture-branches">
+
+          <div class="architecture-branch">
+            <strong>DISTRIBUTION NETWORK</strong>
+            <small>Regional routing and traffic aggregation</small>
+          </div>
+
+          <div class="architecture-branch">
+            <strong>SERVICES DATA CENTER</strong>
+            <small>Centralized infrastructure and network services</small>
+          </div>
+
+        </div>
+
+        <div class="network-arrow">↓</div>
+
+        <div class="network-node">
+          <strong>ACCESS NETWORK</strong>
+          <small>Residential and enterprise customer connectivity</small>
+        </div>
+
+        <p class="architecture-note">
+          Conceptual architecture overview. Consult the technical
+          report and topology diagrams for the detailed implementation.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIES -->
 
   <section id="technologies">
-    <h2>Technologies & Skills</h2>
-    <div class="grid">
-      <div class="item"><h3>Cisco Packet Tracer</h3><p>Network simulation and design.</p></div>
-      <div class="item"><h3>IPv4 / IPv6</h3><p>Addressing and subnet planning.</p></div>
-      <div class="item"><h3>EIGRP</h3><p>Dynamic internal routing.</p></div>
-      <div class="item"><h3>BGP</h3><p>External routing architecture.</p></div>
-      <div class="item"><h3>Network Services</h3><p>DNS, DHCP, NTP and HTTP.</p></div>
-      <div class="item"><h3>Network Management</h3><p>SNMP, SSH and RADIUS concepts.</p></div>
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">03 / Technologies & Engineering</div>
+        <h2>Core Network Technologies</h2>
+        <p class="section-description">
+          Key protocols, technologies and engineering concepts
+          incorporated into the project.
+        </p>
+      </div>
+
+      <div class="technology-grid">
+
+        <div class="technology">
+          <h3>Dynamic Internal Routing</h3>
+          <p>Internal routing design for communication between network segments.</p>
+          <div class="tags">
+            <span class="tag">EIGRP</span>
+            <span class="tag">AS 100</span>
+          </div>
+        </div>
+
+        <div class="technology">
+          <h3>External Routing</h3>
+          <p>External routing architecture and inter-autonomous system connectivity.</p>
+          <div class="tags">
+            <span class="tag">eBGP</span>
+            <span class="tag">AS 65000</span>
+            <span class="tag">AS 65001</span>
+          </div>
+        </div>
+
+        <div class="technology">
+          <h3>IP Addressing</h3>
+          <p>Hierarchical addressing, subnet allocation and dual-stack planning.</p>
+          <div class="tags">
+            <span class="tag">IPv4</span>
+            <span class="tag">IPv6</span>
+            <span class="tag">SUBNETTING</span>
+          </div>
+        </div>
+
+        <div class="technology">
+          <h3>Network Infrastructure</h3>
+          <p>Core, distribution, multilayer switching and customer access design.</p>
+          <div class="tags">
+            <span class="tag">ROUTING</span>
+            <span class="tag">SWITCHING</span>
+            <span class="tag">REDUNDANCY</span>
+          </div>
+        </div>
+
+        <div class="technology">
+          <h3>Network Management</h3>
+          <p>Infrastructure monitoring, remote management and operational visibility.</p>
+          <div class="tags">
+            <span class="tag">SNMP</span>
+            <span class="tag">SSH</span>
+          </div>
+        </div>
+
+        <div class="technology">
+          <h3>Network Simulation</h3>
+          <p>Topology modeling, configuration and selected functional validation.</p>
+          <div class="tags">
+            <span class="tag">CISCO</span>
+            <span class="tag">PACKET TRACER</span>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <section id="documentation">
-    <h2>Project Documentation</h2>
-    <p>Explore the technical documentation and project deliverables.</p>
-    <div class="links">
-      <a href="Horizon_Telecom_Network_Report1.pdf">View PDF Report</a>
-      <a href="Horizon_Telecom_Network_Report1.docx">Download Word Report</a>
+  <!-- CAPACITY PLANNING -->
+
+  <section id="capacity" class="capacity-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">04 / Capacity Planning</div>
+        <h2>Five-Year Infrastructure Growth</h2>
+        <p class="section-description">
+          Forecast network capacity requirements to support the
+          projected growth of residential, enterprise and
+          wholesale services.
+        </p>
+      </div>
+
+      <div class="capacity-card">
+
+        <div class="capacity-row">
+          <span class="capacity-year">Year 1</span>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width:20.65%"></div>
+          </div>
+          <span class="capacity-value">456.7 Gbps</span>
+        </div>
+
+        <div class="capacity-row">
+          <span class="capacity-year">Year 2</span>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width:35%"></div>
+          </div>
+          <span class="capacity-value">~774 Gbps</span>
+        </div>
+
+        <div class="capacity-row">
+          <span class="capacity-year">Year 3</span>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width:52%"></div>
+          </div>
+          <span class="capacity-value">~1.15 Tbps</span>
+        </div>
+
+        <div class="capacity-row">
+          <span class="capacity-year">Year 4</span>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width:75%"></div>
+          </div>
+          <span class="capacity-value">~1.66 Tbps</span>
+        </div>
+
+        <div class="capacity-row">
+          <span class="capacity-year">Year 5</span>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width:100%"></div>
+          </div>
+          <span class="capacity-value">2.21 Tbps</span>
+        </div>
+
+        <p class="capacity-disclaimer">
+          Capacity figures represent project forecast values.
+          Intermediate years are approximate visual estimates;
+          consult the technical report for the authoritative
+          detailed forecast. These values are not measured
+          production throughput.
+        </p>
+
+      </div>
     </div>
   </section>
+
+  <!-- NETWORK SERVICES -->
+
+  <section id="services">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">05 / Infrastructure Services</div>
+        <h2>Integrated Network Services</h2>
+        <p class="section-description">
+          Supporting infrastructure services for addressing,
+          communication, management and access control.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service">
+          <div class="service-code">DNS</div>
+          <div>
+            <strong>Domain Name System</strong>
+            <small>Name resolution</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">DHCP</div>
+          <div>
+            <strong>Dynamic Host Configuration</strong>
+            <small>Automated IP allocation</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">NTP</div>
+          <div>
+            <strong>Network Time Protocol</strong>
+            <small>Time synchronization</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">HTTP</div>
+          <div>
+            <strong>Web Services</strong>
+            <small>Web communication</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">SNMP</div>
+          <div>
+            <strong>Network Monitoring</strong>
+            <small>Device management</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">SSH</div>
+          <div>
+            <strong>Secure Remote Access</strong>
+            <small>Administrative management</small>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="service-code">RADIUS</div>
+          <div>
+            <strong>Central Authentication</strong>
+            <small>Network access control</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTATION -->
+
+  <section id="documents" class="documents-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-label">06 / Project Resources</div>
+        <h2>Documentation & Deliverables</h2>
+        <p class="section-description">
+          Explore the project documentation and technical resources.
+        </p>
+      </div>
+
+      <div class="documents">
+
+        <a class="document"
+           href="Horizon_Telecom_Network_Report1.pdf"
+           target="_blank" rel="noopener">
+
+          <div class="document-icon">PDF</div>
+
+          <div>
+            <h3>Technical Project Report</h3>
+            <p>Open the complete PDF documentation →</p>
+          </div>
+
+        </a>
+
+        <a class="document"
+           href="Horizon_Telecom_Network_Report1.docx"
+           target="_blank" rel="noopener">
+
+          <div class="document-icon">DOC</div>
+
+          <div>
+            <h3>Editable Project Report</h3>
+            <p>Access the Word documentation →</p>
+          </div>
+
+        </a>
+
+        <a class="document"
+           href="https://github.com/keitakeitala75-arch/Network_project_repositor"
+           target="_blank" rel="noopener">
+
+          <div class="document-icon">GIT</div>
+
+          <div>
+            <h3>GitHub Repository</h3>
+            <p>Explore project files and source materials →</p>
+          </div>
+
+        </a>
+
+        <a class="document"
+           href="https://github.com/keitakeitala75-arch/Network_project_repositor/issues"
+           target="_blank" rel="noopener">
+
+          <div class="document-icon">DEV</div>
+
+          <div>
+            <h3>Project Development</h3>
+            <p>Visit the repository issue tracker →</p>
+          </div>
+
+        </a>
+
+      </div>
+
+      <p class="capacity-disclaimer">
+        Additional resources such as presentation slides,
+        topology diagrams, Packet Tracer files and device
+        configurations can be added to this repository as
+        they become available.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FINAL SECTION -->
 
   <section>
-    <h2>Project Scope</h2>
-    <p>
-      The project includes network architecture planning, capacity
-      forecasting, IP addressing, routing design, network services
-      and technical verification. Simulation results should be
-      distinguished from production performance measurements.
-    </p>
+    <div class="container">
+
+      <div class="closing">
+
+        <div class="section-label">
+          ENGINEERING · CONNECTIVITY · SCALABILITY
+        </div>
+
+        <h2>
+          Building a Stronger Foundation for
+          <span class="gradient-text">Connected Networks.</span>
+        </h2>
+
+        <p>
+          Explore the Horizon Telecom project, its network
+          architecture, technical documentation and
+          telecommunications infrastructure design.
+        </p>
+
+        <a class="button button-primary"
+           href="https://github.com/keitakeitala75-arch/Network_project_repositor"
+           target="_blank" rel="noopener">
+          Explore GitHub Repository →
+        </a>
+
+      </div>
+    </div>
   </section>
+
 </main>
 
 <footer>
-  <p>Horizon Telecom Network Project | Network Engineering Portfolio</p>
-  <p>Designed for technical learning and professional presentation.</p>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Horizon Telecom Network Project.
+        <br>
+        Network Engineering & Infrastructure Design Portfolio.
+      </p>
+
+      <div class="footer-links">
+        <a href="#overview">About</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#documents">Documentation</a>
+        <a href="https://github.com/keitakeitala75-arch/Network_project_repositor"
+           target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+
+    </div>
+
+  </div>
 </footer>
 
 </body>
